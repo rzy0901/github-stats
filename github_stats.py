@@ -47,6 +47,7 @@ class Queries(object):
                     "https://api.github.com/graphql",
                     headers=headers,
                     json={"query": generated_query},
+                    timeout=30,
                 )
             result = await r_async.json()
             if result is not None:
@@ -59,6 +60,7 @@ class Queries(object):
                     "https://api.github.com/graphql",
                     headers=headers,
                     json={"query": generated_query},
+                    timeout=30,
                 )
                 result = r_requests.json()
                 if result is not None:
@@ -73,7 +75,7 @@ class Queries(object):
         :return: deserialized REST JSON output
         """
 
-        for _ in range(60):
+        for _ in range(5):
             headers = {
                 "Authorization": f"token {self.access_token}",
             }
@@ -87,6 +89,7 @@ class Queries(object):
                         f"https://api.github.com/{path}",
                         headers=headers,
                         params=tuple(params.items()),
+                        timeout=30,
                     )
                 if r_async.status == 202:
                     # print(f"{path} returned 202. Retrying...")
@@ -105,6 +108,7 @@ class Queries(object):
                         f"https://api.github.com/{path}",
                         headers=headers,
                         params=tuple(params.items()),
+                        timeout=30,
                     )
                     if r_requests.status_code == 202:
                         print(f"A path returned 202. Retrying...")
